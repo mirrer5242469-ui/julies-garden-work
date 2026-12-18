@@ -25,5 +25,14 @@ $("#day-note").onchange=e=>{state.notes[selectedKey]=e.target.value;save();};
 $("#actual-pay").onchange=e=>{const p=monthKey(viewDate);state.actual[p]=e.target.value.replace(/\D/g,"");save();};
 $("#paid-check").onchange=e=>{state.paid[monthKey(viewDate)]=e.target.checked;save();};
 $("#widget-size").onchange=renderWidget;$("#widget-theme").onchange=renderWidget;
+const exportButton=$("#export-widget-data");
+if(exportButton) exportButton.onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="julies-garden-work.json";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  exportButton.textContent="내보내기 완료 · 파일 앱에서 저장해줘";
+  setTimeout(()=>exportButton.textContent="위젯 데이터 내보내기",3500);
+};
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 render();
