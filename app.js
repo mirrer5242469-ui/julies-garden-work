@@ -25,7 +25,6 @@ $("#day-note").onchange=e=>{state.notes[selectedKey]=e.target.value;save();};
 $("#actual-pay").onchange=e=>{const p=monthKey(viewDate);state.actual[p]=e.target.value.replace(/\D/g,"");save();};
 $("#paid-check").onchange=e=>{state.paid[monthKey(viewDate)]=e.target.checked;save();};
 $("#widget-size").onchange=renderWidget;$("#widget-theme").onchange=renderWidget;
-
 const exportButton=$("#export-widget-data");
 if(exportButton) exportButton.onclick=async()=>{
   const json=JSON.stringify(state,null,2);
@@ -68,6 +67,7 @@ if(exportButton) exportButton.onclick=async()=>{
     },5000);
   }
 };
+
 
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 render();
