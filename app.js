@@ -25,14 +25,49 @@ $("#day-note").onchange=e=>{state.notes[selectedKey]=e.target.value;save();};
 $("#actual-pay").onchange=e=>{const p=monthKey(viewDate);state.actual[p]=e.target.value.replace(/\D/g,"");save();};
 $("#paid-check").onchange=e=>{state.paid[monthKey(viewDate)]=e.target.checked;save();};
 $("#widget-size").onchange=renderWidget;$("#widget-theme").onchange=renderWidget;
+
 const exportButton=$("#export-widget-data");
-if(exportButton) exportButton.onclick=()=>{
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");a.href=url;a.download="julies-garden-work.json";
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  exportButton.textContent="내보내기 완료 · 파일 앱에서 저장해줘";
-  setTimeout(()=>exportButton.textContent="위젯 데이터 내보내기",3500);
+if(exportButton) exportButton.onclick=async()=>{
+  const json=JSON.stringify(state,null,2);
+  const file=new File([json],"julies-garden-work.json",{type:"application/json"});
+  const blob=new Blob([json],{type:"application/json;charset=utf-8"});
+  const originalLabel="위젯 데이터 내보내기";
+
+  exportButton.disabled=true;
+  exportButton.textContent="내보내기 준비 중...";
+
+  try{
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({
+        files:[file],
+        title:"줄리의 정원 WORK 위젯 데이터"
+      });
+      exportButton.textContent="공유 메뉴에서 파일 저장을 선택해줘";
+    }else{
+      const url=URL.createObjectURL(blob);
+      const opened=window.open(url,"_blank");
+
+      if(opened){
+        exportButton.textContent="새 화면에서 공유 버튼을 눌러 저장해줘";
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+      }else{
+        exportButton.textContent="브라우저가 파일 공유를 지원하지 않아.";
+      }
+    }
+  }catch(error){
+    if(error.name==="AbortError"){
+      exportButton.textContent="저장이 취소됐어.";
+    }else{
+      exportButton.textContent="내보내기에 실패했어.";
+      console.error(error);
+    }
+  }finally{
+    exportButton.disabled=false;
+    setTimeout(()=>{
+      exportButton.textContent=originalLabel;
+    },5000);
+  }
 };
+
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 render();
