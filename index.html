@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19382f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="정원 WORK">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>줄리의 정원 WORK</title>
+</head>
+<body>
+<header class="hero">
+  <div class="brand"><div><small>JULIE'S GARDEN</small><h1>WORK LOG</h1><p>MY PERSONAL WORK MANAGER</p></div><div class="flower">✿</div></div>
+  <section class="pay-card">
+    <div class="label-row"><span>NEXT PAYDAY</span><span class="pill">매월 5일</span></div>
+    <div class="pay-main"><strong id="countdown">D-—</strong><span id="next-date"></span></div>
+    <div class="salary"><span>월 기본급 · 세전</span><b>2,350,000원</b></div>
+  </section>
+  <div class="stats">
+    <div><small>이번 달 출근</small><b id="work-count">0일</b></div>
+    <div><small>이번 달 휴무</small><b id="off-count">0일</b></div>
+    <div><small>이번 달 결근</small><b id="absent-count">0일</b></div>
+  </div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="calendar">달력</button>
+  <button class="tab" data-tab="salary">급여</button>
+  <button class="tab" data-tab="history">보관함</button>
+  <button class="tab" data-tab="widget">위젯 미리보기</button>
+</nav>
+<main>
+<section id="calendar" class="page active">
+  <div class="month-head"><button id="prev">‹</button><h2 id="month-title"></h2><button id="next">›</button></div>
+  <div class="weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+  <div id="calendar-grid" class="calendar-grid"></div>
+  <div class="legend"><span>● 오픈</span><span>● 미들</span><span>● 마감</span><span>● 휴무</span><span>● 결근</span></div>
+  <div class="editor">
+    <small>선택한 날짜</small><h3 id="selected-date">날짜 선택</h3>
+    <p>근무 형태를 선택하면 바로 저장돼.</p>
+    <div class="shift-grid">
+      <button data-shift="오픈" class="shift open">오픈</button>
+      <button data-shift="미들" class="shift middle">미들</button>
+      <button data-shift="마감" class="shift close">마감</button>
+      <button data-shift="휴무" class="shift off">휴무</button>
+      <button data-shift="결근" class="shift absent">결근</button>
+      <button id="clear-record" class="shift clear">기록 삭제</button>
+    </div>
+    <label class="field">메모 <input id="day-note" placeholder="예: 대체 근무, 연차 등"></label>
+  </div>
+</section>
+<section id="salary" class="page">
+  <h2>급여 관리</h2>
+  <div class="salary-panel"><small>월 기본급 · 세전</small><strong>2,350,000원</strong><span>매월 5일 지급</span></div>
+  <div class="panel">
+    <h3 id="salary-month"></h3>
+    <div class="line"><span>예정 급여 (세전)</span><b>2,350,000원</b></div>
+    <label class="field">실제 입금액 (원)<input id="actual-pay" inputmode="numeric" placeholder="예: 2180000"></label>
+    <label class="check"><input type="checkbox" id="paid-check"> 이번 달 급여 입금 완료</label>
+    <p class="hint">실제 통장에 입금된 금액을 입력하고 입금 완료를 체크해.</p>
+  </div>
+  <div class="panel"><h3>다음 월급날</h3><strong id="salary-countdown" class="big-count">D-—</strong><p id="salary-next-date"></p></div>
+</section>
+<section id="history" class="page">
+  <h2>월별 기록 보관함</h2>
+  <p class="hint">기록한 달이 자동으로 이곳에 모여.</p>
+  <div id="history-list" class="history-list"></div>
+</section>
+<section id="widget" class="page">
+  <h2>홈 화면 위젯 미리보기</h2>
+  <p class="hint">실제 iOS 위젯이 아닌, 홈 화면 위젯의 디자인 미리보기야.</p>
+  <div class="widget-controls">
+    <label>크기<select id="widget-size"><option>소형</option><option selected>중형</option><option>대형</option></select></label>
+    <label>테마<select id="widget-theme"><option value="garden">정원</option><option value="minimal">미니멀</option></select></label>
+  </div>
+  <div class="widget-stage"><div id="widget-card" class="widget-card"></div></div>
+  <div class="panel"><h3>아이폰 홈 화면에 추가하기</h3><ol><li>이 앱을 HTTPS 주소로 열기</li><li>Safari의 공유 버튼 누르기</li><li>‘홈 화면에 추가’ 선택</li></ol><p class="hint">홈 화면 아이콘으로 앱을 실행할 수 있어. 실제 홈 화면 위젯은 별도 iOS 앱 개발이 필요해.</p></div>
+</section>
+</main>
+<footer>JULIE'S GARDEN WORK · 개인 근무 기록</footer>
+<script src="app.js"></script>
+</body>
+</html>
