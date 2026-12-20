@@ -3,6 +3,10 @@ const $=s=>document.querySelector(s);
 const STORAGE="juliesGardenWork_v1";
 const SYNC_ENDPOINT="https://script.google.com/macros/s/AKfycbygze9JXkZ7KxCpdAKdObrt1363KYwysDspUN5NjfBK1Syj1SAIwA2FtOPH02GjTSTKhQ/exec";
 const TOKEN_KEY="juliesGardenWork_sync_token";
+if(new URLSearchParams(location.search).has("resetSync")){
+  localStorage.removeItem(TOKEN_KEY);
+  history.replaceState(null,"",location.pathname);
+}
 
 let state=JSON.parse(localStorage.getItem(STORAGE)||'{"records":{},"notes":{},"actual":{},"paid":{}}');
 let viewDate=new Date(); viewDate.setDate(1);
